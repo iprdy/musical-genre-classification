@@ -1,0 +1,52 @@
+{
+  "classes": [
+    "Electronic",
+    "Experimental",
+    "Folk",
+    "Hip-Hop",
+    "Instrumental",
+    "International",
+    "Pop",
+    "Rock"
+  ],
+  "audio": {
+    "sample_rate": 22050,
+    "duration_seconds": 30,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "n_mels": 128,
+    "top_db": 80.0
+  },
+  "z_score": {
+    "mean": -44.14,
+    "std": 16.43,
+    "eps": 1e-8
+  },
+  "image": {
+    "segment_frames": 128,
+    "target_size": [224, 224],
+    "imagenet_mean": [0.485, 0.456, 0.406],
+    "imagenet_std": [0.229, 0.224, 0.225]
+  },
+  "models": {
+    "opt_v2": {
+      "checkpoint": "best_mobilenetv2_opt.pt",
+      "hidden_dim": 256,
+      "segments_per_track": 10,
+      "stride": 128
+    },
+    "opt_v6": {
+      "checkpoint": "best_mobilenetv2_v6_overlap.pt",
+      "hidden_dim": 256,
+      "segments_per_track": 19,
+      "stride": 64
+    }
+  },
+  "ensemble": {
+    "weight_v6": 0.6,
+    "weight_v2": 0.4
+  },
+  "calibration": {
+    "pop_alpha": 1.2
+  }
+}
